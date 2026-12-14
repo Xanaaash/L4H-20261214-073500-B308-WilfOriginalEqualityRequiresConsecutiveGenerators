@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "S 等于自然数全体时最小尾段起点为零，原分式无定义。无限补集的子幺半群找不到尾段起点，两类都不会产生合格实例。",
+      "clause": "semigroup-scope",
+      "conclusion": "全称命题在两个结构前提成立后才进入后续等号和生成集蕴含，因此验证或否证的对象正是全体正导子数值半群。",
+      "definitions": "AddSubmonoid ℕ 自带 0 与加法闭合。有导子意味着补集包含于有限区间，自然数中的加法闭合且余有限也保证存在最小尾段起点。",
+      "dependencies": "Delgado 固定版第 2 页给出含零的自然数和有限补集定义。Lean 用 Mathlib 的 AddSubmonoid、自然数序和 IsLeast 表示。",
+      "hypotheses": "先要求 c 为正，再要求它是所有尾段起点中的最小值。对于数值半群，只要原问的比值有定义，就有对应的合法 c。",
+      "nonvacuity": "由 3 与 4 生成的加法子幺半群具有正导子 6，能取为 S 与 c 的具体实例，并使量词及其前两项前提同时成立。",
+      "quantifiers": "外层对每个自然数加法子幺半群 S 及每个候选自然数 c 全称量化。对每个合格 S，仅其唯一导子使导子前提成立。Delgado 所说固定的 k 是任意的嵌入维数。",
+      "scope_and_credit": "Delgado 第 5 页问题 2.1(a) 转录 Wilf 1978 年文末原问，2.2(a.ii) 单列本必要条件。拟题归 Wilf，转录与拆分归 Delgado。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对正导子 c，前一整数 c−1 必为缺项，否则能把尾段起点前移。导子本身属于 S，因此最后缺项是 c−1。",
+      "clause": "conductor",
+      "conclusion": "用唯一的最小尾段起点作比值分母与缺项计数上界，使高于导子的其他尾段起点无法改变等号是否成立。",
+      "definitions": "IsLeast 同时要求 c 自身是尾段起点以及它在候选集中最小。由于比较包含等号，c 自己也必须属于 S。",
+      "dependencies": "Delgado 第 2 页规定导子为 Frobenius 数加一。Backelin 第 197 至 198 页在另一子问中也明确采用同一转换。",
+      "hypotheses": "外层的 c 为正供原分式使用。满足每个 n 大于等于 c 都属于 S 的前提保证余有限性，再由最小性固定真正的导子。",
+      "nonvacuity": "对由 3 与 4 生成的半群，6、7、8 属于 S，此后逐次加 3 即覆盖尾段。5 缺失，所以 6 是导子。",
+      "quantifiers": "收集所有满足尾段性质的自然数 d，对固定 d 检查每个自然数 n。IsLeast 还要求 c 不大于任何满足该性质的 d。",
+      "scope_and_credit": "本条使用单个半群的导子。Backelin 把导子作索引统计半群个数，他的计数定理属于 Wilf 的问题 (b)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c 本身在 S，严格上界可保留最后缺项 c−1。0 在 S，尽管它位于计数区间内，也不会被计入。",
+      "clause": "gap-count",
+      "conclusion": "gapCount 给出 Wilf 比值的分子。它不包含左侧属于 S 的元素，也不会漏掉可能影响等号的缺项。",
+      "definitions": "导子前提把全部缺项限制在小于 c 的自然数区间，故此有限集合的 ncard 正好是总缺项数，也就是 Delgado 所称的 genus。",
+      "dependencies": "Set.ncard 用在有显式有限上界的集合上。Delgado 固定版第 2 页将 gap 的基数定义为 Ω，并给出 Ω 加左元素数等于导子。",
+      "hypotheses": "使用尾段的全称隶属条件推出每个缺项早于 c。子幺半群含零，使 Lean 的自然数补集与文献的正整数缺项定义一致。",
+      "nonvacuity": "由 3 与 4 生成的半群在 6 以下恰好缺少 1、2、5，故 gapCount 等于 3，可以直接代入交叉相乘式。",
+      "quantifiers": "集合推导式遍历自然数 n，同时要求 n 小于导子 c 且 n 不属于 S。两项限制共同作用于同一个 n。",
+      "scope_and_credit": "这里的 Ω 问同一个 S 缺哪些整数。Backelin 的 f(g) 问给定最大缺项时有多少个不同半群。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 不会被纳入生成集。对 n 大于等于 2c，c 与 n−c 均为正尾段成员，构成分解并给出有限上界。",
+      "clause": "primitive-elements",
+      "conclusion": "Lean 求得的是 S 内部的全部不可分解正成员，恰为题面中参加基数计算和区间集合比较的 P(S)。",
+      "definitions": "按 n 的强归纳，每个正成员可由不可分解正成员生成。任一正生成集须包含每个不可分解成员，故 Lean 集合对应唯一极小生成集。",
+      "dependencies": "此对应使用加法子幺半群闭合、正自然数分解的严格下降及正导子前提。Delgado 第 2 页确认 primitive 与 minimal generator 的术语关系。",
+      "hypotheses": "n、a、b 分别要求为正，且三者的成员关系均指向同一个 S。这样不允许用零或 S 外的整数充当分解项。",
+      "nonvacuity": "在由 3 与 4 生成的半群中，最小正成员为 3，任何两个正成员的和至少为 6。3 与 4 都属于生成集，较大的成员已有分解。",
+      "quantifiers": "对每个自然数 n，排除存在一对正自然数 a、b，二者均属于同一个 S，且 a 加 b 等于 n。中文的两个正元素在该半群内取值。",
+      "scope_and_credit": "Wilf 问每个固定嵌入维数的生成元形状。Delgado 的转录保留这一指定形状，题面给出同一个唯一极小生成集。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 k 等于一且 S 余有限，唯一生成元必须为一，否则有无穷多个缺项。此时 S 为自然数全体，导子为零。",
+      "clause": "embedding-dimension",
+      "conclusion": "等式两边以及最后的区间端点都使用同一个计算出的 k，不会把嵌入维数与乘法、截断减法中的整数混为独立参数。",
+      "definitions": "k 取不可分解正成员的基数。每个至少为 2c 的成员可分解，保证该集合有限，故 ncard 按通常有限基数解释。",
+      "dependencies": "Delgado 第 2 页以 P 的基数定义嵌入维数，第 5 页问题 2.1 明说 k 是正的嵌入维数。Lean 用同一有限集合的 ncard。",
+      "hypotheses": "正导子 c 自身是正成员，最小正成员必不可分解，所以 k 为正是数值半群已经保证的性质，Lean 将其写成显式前提。",
+      "nonvacuity": "由 3 与 4 生成的半群的两个极小生成元使 k 等于二；它在正导子范围内，并且满足等号前提。",
+      "quantifiers": "k 是从外层任一合法 S 的极小生成集计算出来的局部变量。就固定整数 k 而言，原问覆盖其对应的全部半群。",
+      "scope_and_credit": "本条覆盖原问题的任意嵌入维数。Delgado 第 6 页用嵌入维数二构造反例，这已经决定该全称命题为假。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正性排除零分母。对 k 为二、c 为六、缺项数为三的半群，交叉相乘的两边都为六。",
+      "clause": "equality-premise",
+      "conclusion": "只有发生等号的半群才须满足生成集形状。等号蕴含可被一个前件为真而结论为假的实例否证。",
+      "definitions": "数学分式在有理数中理解。用正数 c 与 k 清分母即可得到 Lean 的自然数乘积等式，其中 gapCount 对应全部缺项数。",
+      "dependencies": "第 5 页问题 2.2(a.ii) 给出比值等号。清分母仅用两个正性前提。以 χ 等于 Ω 加左元素数可把等号改写成 Wilf 数为零。",
+      "hypotheses": "c 与 k 都为正，分母可消去，且自然数 k−1 与有理数中的减一一致。此处无需假定 Wilf 不等式对所有半群成立。",
+      "nonvacuity": "Delgado 印本第 6 页给出二嵌入维数时 Ω 等于导子的一半。由 3、4 生成的具体实例也直接满足所登记等式。",
+      "quantifiers": "在 S 及其导子 c 已确定后，以从同一 S 计算出的 k 和 gapCount 判断等号。箭头将这一等号放在蕴含的前件。",
+      "scope_and_credit": "等号式来自 Wilf 的必要条件。Delgado 引 Sylvester 的公式说明二生成元半群的等号情形，足以导出原问的否定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 k 等于二时，结论明确要求集合为二与三。由 3、4 生成的半群有成员 4 属于其极小生成集，已经违反区间上界。",
+      "clause": "required-generators",
+      "conclusion": "命题若有证明，即确认所有等号实例均具有指定极小生成集。实际方向为否证，反例可写成对 wishpool_target_prop 的否定。",
+      "definitions": "自然数上的半开区间从 k 至小于 2k；k 为正时等同于题面包含端点的 k 到 2k−1，因此给出确切生成集。",
+      "dependencies": "该对应只用自然数离散序与集合外延。核实反例不需要借用 Wilf 不等式、一般等号分类或 Backelin 的计数估计。",
+      "hypotheses": "目标的两个正性与导子最小性定义合格半群，再要求清分母后的等号。集合等同只在这些前提全部成立后提出。",
+      "nonvacuity": "由 3 与 4 生成的半群的缺项是 1、2、5，导子为 6，所以它满足全部前件，同时其极小生成集与二、三不同。",
+      "quantifiers": "集合等同要求每个自然数 n 在两边的成员关系一致。结论中的 k 仍指当前 S 的嵌入维数，没有另引入区间参数。",
+      "scope_and_credit": "这里只回答 Wilf 1978 年的指定必要条件。Delgado 第 6 页问题 2.5 归于 Moscariello 与 Sammartano，已把嵌入维数二列作允许情形。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7915dacceb38dda15ee17c671bc511822e1fb97a801257822c0c2dabe639567",
+  "repository": "lean4human/L4H-20261214-073500-B308-WilfOriginalEqualityRequiresConsecutiveGenerators",
+  "reviewer_operation": "site-review-fOVlsRh_9qGw9UXRrODAq5D2dSAhKnkvsnu0MmqL4LU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Delgado 固定版印本第 5 页先逐问转录 Wilf 1978 年问题 (a)，再用 2.2(a.ii) 原句单列等号必要条件。接受双语题面所陈述的蕴含即给出该附问的肯定答案，任何合格反例即给出完整否定答案。两种方向均保持原问的每个嵌入维数及其全部合格半群。第 5 页已指出反例来源，第 6 页第 2.3 节给出嵌入维数为二时缺项数等于导子一半。由三与四生成的半群具体满足这条等式，极小生成集为三、四，违反原问要求的二、三。该反例属于第 6 页问题 2.5 所允许的类型，因此 2.5 的分类范围及原题否证的文献范围均可清楚判断。",
+  "source_digest": "25f554b7194c90123092b6d8da08f0975c6798498aa4141383f5469c536445d8",
+  "target_id": "proposition"
+}

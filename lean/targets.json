@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c880228cbd74f1d29b39274ac994254a995d1e37bf1bc3093595baf4d298292d",
-      "source": {
-        "revision": "f7c223a253dd79bb801c543666beed513b640982",
-        "path": "README.md",
-        "sha256": "25f554b7194c90123092b6d8da08f0975c6798498aa4141383f5469c536445d8",
-        "authors": [
-          "Herbert S. Wilf"
-        ],
-        "locator": "Wilf (1978), p. 565, concluding question (a), equality clause. Delgado (2019), printed p. 5, Problem 2.2(a.ii).",
-        "prior_credit": "Manuel Delgado explains the refutation in Section 2.3 of his 2019 survey using Sylvester’s formula for numerical semigroups of embedding dimension two."
-      },
       "reading": {
         "en": {
           "statement": "Let $S$ be a numerical semigroup with positive conductor $\\chi(S)$. Write $\\Omega(S)$ for its number of gaps and $P(S)$ for its minimal generating set, and put $k=|P(S)|$. For every such $S$, does the equality\n$$\n\\frac{\\Omega(S)}{\\chi(S)}=1-\\frac{1}{k}\n$$\nforce the following minimal generating set?\n$$\nP(S)=\\{k,k+1,\\ldots,2k-1\\}.\n$$",
@@ -35,7 +23,43 @@
           "title": "Wilf 1978 年关于数值半群达到其上界时极小生成集的附问",
           "value": "将 1978 年等号附问写成关于唯一极小生成集的全称蕴含。只需给出一个达到等号且违反该条件的数值半群，即可否证该命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "S 为自然数全体时导子为零，比例无定义。正导子余有限半群的极小生成集有限非空。导子自身在 S，导子减一是最大缺项。区间的最大可取整数为二倍嵌入维数减一。",
+        "correspondence": {
+          "conclusion": "唯一极小生成集应等于从嵌入维数开始的指定连续块。Lean 用包含下端点而排除二倍嵌入维数的自然数区间表达。",
+          "correspondence": "余有限性等价于存在尾段起点，最小性确定导子。不可分解正成员确定极小生成集，两个有限集合的基数和清分母式还原原题。",
+          "definitions": "双语稿的数值半群、导子、缺项、极小生成元和嵌入维数都能在固定 Lean 文件中逐项找到，且与 Delgado 第 2 页术语一致。",
+          "hypotheses": "范围为正导子的数值半群。是否达到等号由每个半群自身的导子、缺项数和嵌入维数决定，原问的两个正分母允许清分母。",
+          "reviewer": "site-review-fOVlsRh_9qGw9UXRrODAq5D2dSAhKnkvsnu0MmqL4LU",
+          "scope": "本题覆盖 2.2(a.ii) 的全部真假判断。2.2(a.i) 的一般 Wilf 不等式、2.5 的后续分类和问题 (b) 的按导子计数各有独立对象。",
+          "source_statement": "Wilf 1978 年第 565 页问题 (a) 的等号附问，依据 Delgado arXiv:1902.03461v1 印本第 5 页问题 2.1(a) 的转录及问题 2.2(a.ii) 的拆分。"
+        },
+        "dependencies": "固定目标源码只导入 Mathlib。数学对应使用自然数序、加法子幺半群与有限集合基数。文献否证来自 Delgado 第 5 至 6 页引用的两生成元公式，具体反例还可逐项直接核算。",
+        "domains": "S 属于自然数的加法子幺半群，包含零。c、尾段元素、缺项候选、分解项与区间变量取自然数。文献中的比例可在有理数解释，Lean 用清分母后的自然数式。",
+        "evidence": {
+          "audit_sha256": "056b0da86c9d84ed52d352191c50a441804b7eed78d081f61fde025d17ca97fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7915dacceb38dda15ee17c671bc511822e1fb97a801257822c0c2dabe639567"
+        },
+        "nonvacuity": "取由三与四生成的半群。导子为六，缺项为一、二、五，极小生成元为三、四。嵌入维数为二，交叉相乘式两边均为六，所提连续块却为二、三。",
+        "preparer": "site-publication-f7c223a253dd79bb801c543666beed513b640982",
+        "reviewer": "site-review-fOVlsRh_9qGw9UXRrODAq5D2dSAhKnkvsnu0MmqL4LU",
+        "source_sha256": "25f554b7194c90123092b6d8da08f0975c6798498aa4141383f5469c536445d8",
+        "target_digest": "c880228cbd74f1d29b39274ac994254a995d1e37bf1bc3093595baf4d298292d"
+      },
+      "source": {
+        "authors": [
+          "Herbert S. Wilf"
+        ],
+        "locator": "Wilf (1978), p. 565, concluding question (a), equality clause. Delgado (2019), printed p. 5, Problem 2.2(a.ii).",
+        "path": "README.md",
+        "prior_credit": "Manuel Delgado explains the refutation in Section 2.3 of his 2019 survey using Sylvester’s formula for numerical semigroups of embedding dimension two.",
+        "revision": "f7c223a253dd79bb801c543666beed513b640982",
+        "sha256": "25f554b7194c90123092b6d8da08f0975c6798498aa4141383f5469c536445d8"
+      },
+      "state": "ready",
+      "target_digest": "c880228cbd74f1d29b39274ac994254a995d1e37bf1bc3093595baf4d298292d"
     }
   }
 }

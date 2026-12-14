@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "c880228cbd74f1d29b39274ac994254a995d1e37bf1bc3093595baf4d298292d",
       "source": {
-        "revision": "512e8c5c6bf7387c094ccf5cc4e0e3d1eeeaab33",
+        "revision": "f7c223a253dd79bb801c543666beed513b640982",
         "path": "README.md",
-        "sha256": "3f11765575be46f2c56c7b2c4b3385afad0c1229328ab0a51038910156f092fb",
+        "sha256": "25f554b7194c90123092b6d8da08f0975c6798498aa4141383f5469c536445d8",
         "authors": [
           "Herbert S. Wilf"
         ],

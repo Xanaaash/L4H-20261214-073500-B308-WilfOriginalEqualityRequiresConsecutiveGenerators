@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-073500-B308-WilfOriginalEqualityRequiresConsecutiveGenerators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c880228cbd74f1d29b39274ac994254a995d1e37bf1bc3093595baf4d298292d",
+      "source": {
+        "revision": "512e8c5c6bf7387c094ccf5cc4e0e3d1eeeaab33",
+        "path": "README.md",
+        "sha256": "3f11765575be46f2c56c7b2c4b3385afad0c1229328ab0a51038910156f092fb",
+        "authors": [
+          "Herbert S. Wilf"
+        ],
+        "locator": "Wilf (1978), p. 565, concluding question (a), equality clause. Delgado (2019), printed p. 5, Problem 2.2(a.ii).",
+        "prior_credit": "Manuel Delgado explains the refutation in Section 2.3 of his 2019 survey using Sylvester’s formula for numerical semigroups of embedding dimension two."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a numerical semigroup with positive conductor $\\chi(S)$. Write $\\Omega(S)$ for its number of gaps and $P(S)$ for its minimal generating set, and put $k=|P(S)|$. For every such $S$, does the equality\n$$\n\\frac{\\Omega(S)}{\\chi(S)}=1-\\frac{1}{k}\n$$\nforce the following minimal generating set?\n$$\nP(S)=\\{k,k+1,\\ldots,2k-1\\}.\n$$",
+          "title": "Wilf’s 1978 question on the minimal generating set at equality in his numerical semigroup bound",
+          "value": "The formal statement isolates the 1978 equality clause as a universal implication about the unique minimal generating set. A single numerical semigroup attaining equality and violating the proposed condition refutes it."
+        },
+        "zh": {
+          "statement": "设 $S$ 是导子 $\\chi(S)$ 为正的数值半群。记 $\\Omega(S)$ 为其缺项个数，$P(S)$ 为其极小生成集，并令 $k=|P(S)|$。对每个这样的 $S$，若\n$$\n\\frac{\\Omega(S)}{\\chi(S)}=1-\\frac{1}{k},\n$$\n是否必有\n$$\nP(S)=\\{k,k+1,\\ldots,2k-1\\}?\n$$",
+          "title": "Wilf 1978 年关于数值半群达到其上界时极小生成集的附问",
+          "value": "将 1978 年等号附问写成关于唯一极小生成集的全称蕴含。只需给出一个达到等号且违反该条件的数值半群，即可否证该命题。"
+        }
+      }
+    }
+  }
 }
